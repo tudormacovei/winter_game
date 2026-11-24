@@ -41,7 +41,7 @@ var _previously_focused_item: Control = null
 func _ready() -> void:
 	visibility_changed.connect(func():
 		if auto_focus_first_item and visible and get_menu_items().size() > 0:
-			var first_item: Control = get_menu_items()[0]
+			var first_item: Control = get_menu_items().back()
 			if first_item.is_inside_tree():
 				first_item.grab_focus()
 	)
@@ -95,10 +95,10 @@ func configure_focus() -> void:
 		item.mouse_entered.connect(_on_response_mouse_entered.bind(item))
 		item.gui_input.connect(_on_response_gui_input.bind(item, item.get_meta("response")))
 
-	_previously_focused_item = items[0]
+	_previously_focused_item = items[items.size() - 1]
 
 	if auto_focus_first_item:
-		items[0].grab_focus()
+		items[items.size() - 1].grab_focus()
 
 
 #region Internal
@@ -139,6 +139,7 @@ func _apply_responses() -> void:
 			item.set_meta("response", response)
 
 			add_child(item)
+			move_child(item, 0)
 
 		if auto_configure_focus:
 			configure_focus()

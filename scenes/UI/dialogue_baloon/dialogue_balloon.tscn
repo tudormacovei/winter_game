@@ -1,6 +1,7 @@
-[gd_scene load_steps=17 format=3 uid="uid://bktr4eceqgheb"]
+[gd_scene load_steps=19 format=3 uid="uid://bktr4eceqgheb"]
 
 [ext_resource type="Script" uid="uid://bgqwv3xq0lmns" path="res://scenes/UI/dialogue_baloon/dialogue_balloon.gd" id="1_5sgtx"]
+[ext_resource type="Texture2D" uid="uid://ctgbsenu6iv1t" path="res://2d_assets/UI/WorkshopUI/DialogueBox_FirstPass.png" id="2_dq3cj"]
 [ext_resource type="PackedScene" uid="uid://ckvgyvclnwggo" path="res://addons/dialogue_manager/dialogue_label.tscn" id="2_j8juc"]
 [ext_resource type="Theme" uid="uid://ub08noqxbxkv" path="res://data/UI/themes/DialogueTheme.tres" id="2_kvndo"]
 [ext_resource type="FontFile" uid="uid://blxv62a7i3y0p" path="res://2d_assets/fonts/avara/Avara-Normal.otf" id="3_fm55w"]
@@ -68,6 +69,8 @@ MarginContainer/constants/margin_right = 30
 MarginContainer/constants/margin_top = 15
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_qkmqt")
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_70oxc"]
+
 [sub_resource type="Animation" id="Animation_nlsx6"]
 length = 0.001
 tracks/0/type = "bezier"
@@ -116,13 +119,58 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_qq3yp")
 
+[node name="ImageBox" type="TextureRect" parent="Balloon"]
+custom_minimum_size = Vector2(600, 200)
+layout_mode = 0
+offset_left = 509.0
+offset_top = 492.0
+offset_right = 1251.0
+offset_bottom = 692.0
+texture = ExtResource("2_dq3cj")
+expand_mode = 1
+
+[node name="CharacterLabel" type="RichTextLabel" parent="Balloon"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.501961)
+layout_mode = 0
+offset_left = 585.0
+offset_top = 543.0
+offset_right = 1221.0
+offset_bottom = 567.0
+mouse_filter = 1
+theme_override_fonts/normal_font = ExtResource("3_fm55w")
+theme_override_fonts/bold_font = ExtResource("4_v1ja5")
+theme_override_fonts/bold_italics_font = ExtResource("5_dq3cj")
+theme_override_fonts/italics_font = ExtResource("5_dq3cj")
+bbcode_enabled = true
+text = "Character"
+fit_content = true
+scroll_active = false
+
+[node name="DialogueLabel" parent="Balloon" instance=ExtResource("2_j8juc")]
+unique_name_in_owner = true
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+offset_left = 566.0
+offset_top = 583.0
+offset_right = 1202.0
+offset_bottom = 607.0
+grow_horizontal = 1
+size_flags_vertical = 3
+theme_override_fonts/normal_font = ExtResource("3_fm55w")
+theme_override_fonts/bold_font = ExtResource("4_v1ja5")
+theme_override_fonts/bold_italics_font = ExtResource("5_dq3cj")
+theme_override_fonts/italics_font = ExtResource("5_dq3cj")
+text = "Dialogue..."
+
 [node name="MarginContainerDialogue" type="MarginContainer" parent="Balloon"]
 layout_mode = 1
 anchors_preset = -1
-offset_left = 495.0
-offset_top = 135.0
-offset_right = 1255.0
-offset_bottom = 252.0
+offset_left = 502.0
+offset_top = 558.0
+offset_right = 1262.0
+offset_bottom = 675.0
 grow_horizontal = 2
 grow_vertical = 0
 theme_override_constants/margin_bottom = 10
@@ -132,6 +180,7 @@ clip_children = 2
 layout_mode = 2
 mouse_filter = 1
 theme = ExtResource("2_kvndo")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_70oxc")
 
 [node name="MarginContainer" type="MarginContainer" parent="Balloon/MarginContainerDialogue/PanelContainer"]
 layout_mode = 2
@@ -145,30 +194,6 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
-
-[node name="CharacterLabel" type="RichTextLabel" parent="Balloon/MarginContainerDialogue/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer"]
-unique_name_in_owner = true
-modulate = Color(1, 1, 1, 0.501961)
-layout_mode = 2
-mouse_filter = 1
-theme_override_fonts/normal_font = ExtResource("3_fm55w")
-theme_override_fonts/bold_font = ExtResource("4_v1ja5")
-theme_override_fonts/bold_italics_font = ExtResource("5_dq3cj")
-theme_override_fonts/italics_font = ExtResource("5_dq3cj")
-bbcode_enabled = true
-text = "Character"
-fit_content = true
-scroll_active = false
-
-[node name="DialogueLabel" parent="Balloon/MarginContainerDialogue/PanelContainer/MarginContainer/HBoxContainer/VBoxContainer" instance=ExtResource("2_j8juc")]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_fonts/normal_font = ExtResource("3_fm55w")
-theme_override_fonts/bold_font = ExtResource("4_v1ja5")
-theme_override_fonts/bold_italics_font = ExtResource("5_dq3cj")
-theme_override_fonts/italics_font = ExtResource("5_dq3cj")
-text = "Dialogue..."
 
 [node name="Control" type="Control" parent="Balloon/MarginContainerDialogue/PanelContainer/MarginContainer/HBoxContainer"]
 custom_minimum_size = Vector2(20, 10)
@@ -188,10 +213,10 @@ autoplay = "progress"
 
 [node name="MarginContainerResponses" type="MarginContainer" parent="Balloon"]
 layout_mode = 0
-offset_left = 495.0
-offset_top = 240.0
-offset_right = 1255.0
-offset_bottom = 298.0
+offset_left = 784.0
+offset_top = 324.0
+offset_right = 1233.0
+offset_bottom = 550.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Balloon/MarginContainerResponses"]
 layout_mode = 2
@@ -199,10 +224,10 @@ layout_mode = 2
 [node name="ResponsesMenu" type="VBoxContainer" parent="Balloon/MarginContainerResponses/VBoxContainer" node_paths=PackedStringArray("response_template")]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_vertical = 8
+size_flags_vertical = 3
 theme = ExtResource("2_kvndo")
 theme_override_constants/separation = 8
-alignment = 1
+alignment = 2
 script = ExtResource("3_kvndo")
 response_template = NodePath("ResponseTemplate")
 hide_failed_responses = true
