@@ -152,22 +152,11 @@ func apply_dialogue_line() -> void:
 		next(dialogue_line.next_id)
 	elif dialogue_line.responses.size() > 0:
 		balloon.focus_mode = Control.FOCUS_NONE
-		var items: Array = responses_menu.get_menu_items()
-		
-		for item in items:
+		responses_menu.show()
+		for item in responses_menu.get_menu_items():
 			item.scale = Vector2(1.0, 1.0)
-			item.modulate.a = 0.0
 			item.mouse_entered.connect(_on_response_hover.bind(item, true))
 			item.mouse_exited.connect(_on_response_hover.bind(item, false))
-		responses_menu.show()
-		
-		var delay: float = 0.0
-		for i in range(items.size() -1, -1, -1):
-			var tween: Tween = create_tween()
-			tween.tween_interval(delay)
-			tween.tween_property(items[i], "modulate:a", 1.0, 0.25)
-			delay += 0.15
-			
 		CursorManager.register_controls(Array(responses_menu.get_menu_items()))
 	elif dialogue_line.time != "":
 		var time = dialogue_line.text.length() * 0.02 if dialogue_line.time == "auto" else dialogue_line.time.to_float()
