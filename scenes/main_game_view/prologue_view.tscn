@@ -1,6 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://cr0u622abvq0x"]
+[gd_scene load_steps=6 format=3 uid="uid://cr0u622abvq0x"]
 
+[ext_resource type="Script" uid="uid://denk3lw7ifk6" path="res://scripts/user_interface/prologue_blink.gd" id="1_blink"]
 [ext_resource type="Texture2D" uid="uid://57j0274oonyw" path="res://2d_assets/backgrounds/prologue/Prologue_Screen.webp" id="2_di2lh"]
+[ext_resource type="Texture2D" uid="uid://bf8lc2gkfghdu" path="res://2d_assets/backgrounds/prologue/Prologue_Screen_Blink.webp" id="3_blink"]
 
 [sub_resource type="Gradient" id="Gradient_isxcp"]
 offsets = PackedFloat32Array(0.13680154)
@@ -17,6 +19,8 @@ height = 3000
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -3.9304426)
 pixel_size = 0.002
 texture = ExtResource("2_di2lh")
+script = ExtResource("1_blink")
+_eyes_closed_texture = ExtResource("3_blink")
 
 [node name="DialogueMargins" type="Sprite3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.197665)
