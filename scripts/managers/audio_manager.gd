@@ -2,12 +2,10 @@
 # Does not decide when to play audio, just provides an interface for other scripts to do so.
 extends Node
 
-const SFX_POLYPHONY := 16
 const SFX_DIALOGUE_LETTER_POLYPHONY := 32
 
 var _ambient_player: AudioStreamPlayer
-var sfx_audio_players: Dictionary[String, AudioStreamPlayer] = {}
-var sfx_voice_ids: Dictionary[String, int] = {}
+var sfx_audio_players: Dictionary[String, Array] = {} # maps SFX name to player playing it
 var _sfx_dialogue_letter_player: AudioStreamPlayer
 
 var audio_file_to_volume: Dictionary[String, int] = {
@@ -48,58 +46,29 @@ func play_ambient_stream(stream_name: String):
 func stop_ambient():
 	_ambient_player.stop()
 
-func play_sfx(stream_name: String, volume_offset_db: float = 0.0) -> void:
-	if not sfx_audio_streams.has(stream_name):
-		Utils.debug_error("AudioManager: No SFX stream found with name '%s'!" % stream_name)
+## Plays one shot of the SFX
+## Calling this multiple times results in multiple overlapping SFX (it does not stop what was previously playing)
+func play_sfx(stream_name: String, volume_offset_db: float = 0.0, pitch_scale: float = 1.0) -> void:
+	_start_sfx_player(stream_name, volume_offset_db, pitch_scale)
+
+## Same as play_sfx, but only returns after the SFX finished playing
+func play_sfx_and_wait(stream_name: String, volume_offset_db: float = 0.0, pitch_scale: float = 1.0) -> void:
+	if _is_looping(sfx_audio_streams.get(stream_name)):
+		Utils.debug_error("AudioManager: Cannot wait for SFX '%s', it loops so it never finishes!" % stream_name)
 		return
 
-	var player: AudioStreamPlayer = sfx_audio_players.get(stream_name)
+	var player := _start_sfx_player(stream_name, volume_offset_db, pitch_scale)
+	if player:
+		await player.finished
 
-	if player == null:
-		player = AudioStreamPlayer.new()
-		player.bus = Config.AUDIO_BUS_SFX
-		player.stream = sfx_audio_streams[stream_name]
-		add_child(player)
-		player.finished.connect(_on_sfx_finished.bind(stream_name, player))
-		sfx_audio_players[stream_name] = player
-	elif player.stream_paused:
-		player.stream_paused = false # resume the paused sound
-		return
+func start_sfx_loop(stream_name: String) -> void:
+	if sfx_audio_players.get(stream_name, []).is_empty():
+		_start_sfx_player(stream_name, 0.0, 1.0)
 
-	player.volume_db = _get_sfx_volume(stream_name) + volume_offset_db
-	player.play() # restarts from the beginning if already playing, cutting off the previous instance
-
-func pause_sfx(stream_name: String):
-	var audioPlayer: AudioStreamPlayer = sfx_audio_players.get(stream_name)
-	if audioPlayer:
-		audioPlayer.stream_paused = true
-
+## Stops every instance of the SFX
 func stop_sfx(stream_name: String) -> void:
-	var player: AudioStreamPlayer = sfx_audio_players.get(stream_name)
-	if player == null:
-		return
-	sfx_audio_players.erase(stream_name)
-	player.queue_free()
-
-## Play a single SFX and await its completion
-func play_sfx_and_wait(stream_name: String, volume_offset_db: float = 0.0) -> void:
-	if not sfx_audio_streams.has(stream_name):
-		Utils.debug_error("AudioManager: No SFX stream found with name '%s'!" % stream_name)
-		return
-
-	var volume_db := _get_sfx_volume(stream_name)
-
-	# Use a plain AudioStreamPlayer to reliably await completion
-	var temp_player := AudioStreamPlayer.new()
-	temp_player.bus = Config.AUDIO_BUS_SFX
-	temp_player.stream = sfx_audio_streams[stream_name]
-	temp_player.volume_db = volume_db + volume_offset_db
-	add_child(temp_player)
-	temp_player.play()
-
-	await temp_player.finished
-
-	temp_player.queue_free()
+	for player: AudioStreamPlayer in sfx_audio_players.get(stream_name, []).duplicate():
+		player.finished.emit()
 
 func set_bus_volume(bus_name: String, volume_db: float):
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index(bus_name), volume_db)
@@ -130,9 +99,34 @@ func _play_sfx(stream_player: AudioStreamPlayer, stream_name: String, volume_db:
 	var playback = stream_player.get_stream_playback()
 	return playback.play_stream(sfx, 0, volume_db, pitch_scale, 0, stream_player.bus)
 
+# Instances a separate player for every SFX to prevent from cutting each other off
+func _start_sfx_player(stream_name: String, volume_offset_db: float, pitch_scale: float) -> AudioStreamPlayer:
+	if not sfx_audio_streams.has(stream_name):
+		Utils.debug_error("AudioManager: No SFX stream found with name '%s'!" % stream_name)
+		return null
+
+	var player := AudioStreamPlayer.new()
+	player.bus = Config.AUDIO_BUS_SFX
+	player.stream = sfx_audio_streams[stream_name]
+	player.volume_db = _get_sfx_volume(stream_name) + volume_offset_db
+	player.pitch_scale = pitch_scale
+	player.finished.connect(_on_sfx_finished.bind(stream_name, player))
+	
+	sfx_audio_players.get_or_add(stream_name, []).append(player)
+	add_child(player)
+	player.play()
+	return player
+
+func _is_looping(stream: AudioStream) -> bool:
+	if stream == null:
+		return false
+
+	if stream is AudioStreamWAV: # for some reason WAV is special, idk man
+		return stream.loop_mode != AudioStreamWAV.LOOP_DISABLED
+	return stream.get("loop") == true
+
 func _on_sfx_finished(stream_name: String, player: AudioStreamPlayer) -> void:
-	if sfx_audio_players.get(stream_name) == player:
-		sfx_audio_players.erase(stream_name)
+	sfx_audio_players[stream_name].erase(player)
 	player.queue_free()
 
 func _preload_streams(path: String) -> Dictionary:

@@ -105,7 +105,7 @@ func handle_mouse_input(event: InputEvent) -> bool:
 		if _rollback_tween and _rollback_tween.is_running():
 			_rollback_tween.kill()
 		is_peeling = true
-		AudioManager.play_sfx(Config.STICKER_BEGIN_PEEL_SFX_NAME)
+		AudioManager.start_sfx_loop(Config.STICKER_BEGIN_PEEL_SFX_NAME)
 		mouse_start = get_viewport().get_mouse_position()
 		mouse_current = mouse_start
 		return true
