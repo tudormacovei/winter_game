@@ -38,6 +38,8 @@ volumes_db = Dictionary[String, float]({
 "sfx_sarah_cry_2": 0.0,
 "sfx_shh": 0.0,
 "sfx_sniff": 0.0,
+"sfx_squelch_1": -9.0,
+"sfx_squelch_2": -5.0,
 "sfx_stairs": 0.0,
 "sfx_undress_clothes": 0.0,
 "sfx_watch_tick": 0.0,

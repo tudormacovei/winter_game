@@ -57,6 +57,10 @@ const PLAYER_DEATH_SFX_NAME: String = "sfx_player_death"
 const NOTIFICATION_POP_UP_SFX_NAME: String = "sfx_notification_ding"
 const OBJECTS_REMINDER_SFX_NAME: String = "sfx_objects_reminder"
 
+const BLINK_SFX_NAMES: Array[String] = ["sfx_squelch_1", "sfx_squelch_2"]
+const BLINK_MAX_PITCH_SCALE: float = 0.9 # TODO: maybe this pitch scale should live at the callsite instead of this config file? For now I am puttin it here in line with the letter pitch
+const BLINK_MIN_PITCH_SCALE: float = 0.7
+
 
 ## add const for door slam
 
