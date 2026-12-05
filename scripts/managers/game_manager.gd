@@ -316,11 +316,12 @@ func _force_stop_dialogue():
 		current_dialogue_balloon.queue_free()
 		current_dialogue_balloon = null
 
+	# set this before emitting dialogue ended, led to some issues with the debug menu breaking dialogues when skipping days
+	is_dialogue_running = false
+
 	# NOTE: Emitting the dialogue ended signal will let other systems cleanup for themselves.
 	# TODO: Would be nice to cleanup calls like this and not call the emit of other objects
 	DialogueManager.dialogue_ended.emit(_day_resources[current_day_index].interactions[current_interaction_index].dialogue)
-
-	is_dialogue_running = false
 
 func _update_time_of_day(force_no_lerp: bool = false):
 	if not time_manager:

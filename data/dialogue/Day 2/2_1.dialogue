@@ -181,11 +181,12 @@ if Variables.get_var("gramophone") == true
 	Sarah: Wait. We need to test it out. I have an old vinyl catching dust in one of these boxes. 
 	Sarah: Probably corrupted, so you're gonna have to cleanse it too. Give me a second.
 	Sarah: ...[wait=3]
-	Sarah: Here it is. *add vinyl when ready* 
-	#[do DialogueFuncs.add_object_to_workbench("vinyl")] 
-	Sarah: Go ahead and cleanse it. 
-	#[do wait_for("object_completed")]
-	Sarah: Okay. Let's see. *WAIT FOR VINYL, if either gramophone or vinyl not properly fixed, distorted music plays, else normal music plays* => micahgood
+	Sarah: Here it is. Go ahead and cleanse it. [do DialogueFuncs.add_object_to_workbench("vinyl_01")][do wait_for("object_completed")]
+	Sarah: Okay. Let's see.
+	if Variables.get_var("prog_score_special_object_gramophone") == 100 and Variables.get_var("prog_score_special_object_vinyl_01") == 100
+		*clean, undistorted music plays* => micahgood
+	else
+		*distorted music plays* => micahgood
 	
 else 
 	=> micahgood
