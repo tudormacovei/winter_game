@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://6jf7i3vmincq"
-path="res://.godot/imported/WindowView_Full.webp-a0d2c2a76e6f1450a2af9e8731636444.ctex"
+uid="uid://4838yrt8up8q"
+path="res://.godot/imported/Windowview_Shadows.webp-719f53974319d5600e04427a1f346902.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://2d_assets/backgrounds/demo_day_1/WindowView_Full.webp"
-dest_files=["res://.godot/imported/WindowView_Full.webp-a0d2c2a76e6f1450a2af9e8731636444.ctex"]
+source_file="res://2d_assets/backgrounds/demo_day_1/Windowview_Shadows.webp"
+dest_files=["res://.godot/imported/Windowview_Shadows.webp-719f53974319d5600e04427a1f346902.ctex"]
 
 [params]
 
